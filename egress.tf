@@ -32,6 +32,7 @@ resource "azurerm_subnet_nat_gateway_association" "services" {
   nat_gateway_id = azurerm_nat_gateway.egress.id
 
   depends_on = [
-    azurerm_nat_gateway_public_ip_association.egress
+    azurerm_nat_gateway_public_ip_association.egress,
+    azurerm_virtual_network_gateway.vpn
   ]
 }
