@@ -90,7 +90,8 @@ resource "azurerm_linux_virtual_machine" "servers" {
   depends_on = [
     azurerm_subnet_network_security_group_association.services,
     azurerm_network_security_rule.deny_other_inbound,
-    azurerm_network_security_rule.services
+    azurerm_network_security_rule.services,
+    azurerm_subnet_nat_gateway_association.services
   ]
 }
 
