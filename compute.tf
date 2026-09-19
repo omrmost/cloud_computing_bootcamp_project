@@ -48,12 +48,15 @@ resource "azurerm_network_interface" "servers" {
 resource "azurerm_linux_virtual_machine" "servers" {
   for_each = local.servers
 
-  name                = "vm-${each.key}"
-  computer_name       = each.key
-  location            = azurerm_resource_group.project.location
-  resource_group_name = azurerm_resource_group.project.name
-  size                = each.value.size
-  admin_username      = "azureuser"
+  name                 = "vm-${each.key}"
+  computer_name        = each.key
+  location             = azurerm_resource_group.project.location
+  resource_group_name  = azurerm_resource_group.project.name
+  size                 = each.value.size
+  admin_username       = "azureuser"
+  disk_controller_type = "NVMe"
+  secure_boot_enabled  = true
+  vtpm_enabled         = true
 
   disable_password_authentication = true
 
@@ -77,7 +80,7 @@ resource "azurerm_linux_virtual_machine" "servers" {
     publisher = "Canonical"
     offer     = "ubuntu-24_04-lts"
     sku       = "server"
-    version   = "latest"
+    version   = "24.04.202609040"
   }
 
   boot_diagnostics {}
