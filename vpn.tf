@@ -1,5 +1,3 @@
-data "azurerm_client_config" "current" {}
-
 locals {
   vpn_client_cidr = "172.30.100.0/24"
 }
@@ -37,13 +35,18 @@ resource "azurerm_virtual_network_gateway" "vpn" {
 
   vpn_client_configuration {
     address_space        = [local.vpn_client_cidr]
-    vpn_client_protocols = ["OpenVPN"]
-    vpn_auth_types       = ["AAD"]
+    vpn_client_protocols = ["IkeV2"]
+    vpn_auth_types       = ["Certificate"]
 
-    aad_tenant = "https://login.microsoftonline.com/${data.azurerm_client_config.current.tenant_id}"
-    aad_issuer = "https://sts.windows.net/${data.azurerm_client_config.current.tenant_id}/"
+    root_certificate {
+      name = "Bootcamp-GitLab-VPN-Root"
 
-    aad_audience = "c632b3df-fb67-4d84-bdcf-b95ad541b5c8"
+      public_cert_data = trimspace(
+        file(pathexpand(
+          "~/.config/bootcamp-gitlab/vpn/root-public.b64"
+        ))
+      )
+    }
   }
 
   tags = local.tags
